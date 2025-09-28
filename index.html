@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Floating Dark Mode Button -->
+    <button id="darkModeToggle" class="dark-mode-btn">🌙</button>
+
+    <!-- Header -->
+    <header class="sticky-header">
+        <div class="container">
+            <h1>My Portfolio</h1>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+        <div>
+            <h2>Hi, I'm Mayank Kumar</h2>
+            <p>Aspiring Web Developer | Building Beautiful & Responsive Websites</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about fade-in">
+        <h2>About Me</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. I love creating web experiences that are fast, responsive, and user-friendly.</p>
+    </section>
+
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects fade-in">
+        <h2>My Projects</h2>
+        <div class="project-cards">
+            <div class="project-card fade-in" data-modal="">
+                <img src="https://via.placeholder.com/400x200" alt="Project 1">
+                <div class="content">
+                    <h3>Project One</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <img src="https://via.placeholder.com/400x200" alt="Project 2">
+                <div class="content">
+                    <h3>Project Two</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+            <div class="project-card fade-in">
+                <img src="https://via.placeholder.com/400x200" alt="Project 3">
+                <div class="content">
+                    <h3>Project Three</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact fade-in">
+    <h2>Contact Me</h2>
+        <form action="#" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <section id="skills" class="skills fade-in">
+    <h2>My Skills</h2>
+    <div class="skill">
+        <p>HTML</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+    </div>
+    <div class="skill">
+        <p>CSS</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+    </div>
+    <div class="skill">
+        <p>JavaScript</p>
+        <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+    </div>
+</section>
+
+    
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2025 Mayank Kumar | All Rights Reserved</p>
+    </footer>
+
+    <!-- JS for Dark Mode + System Theme Detection -->
+    <script>
+        const toggleButton = document.getElementById('darkModeToggle');
+        const body = document.body;
+
+        function enableDarkMode() {
+            body.classList.add('dark-mode');
+            toggleButton.textContent = '☀️';
+            localStorage.setItem('dark-mode', 'enabled');
+        }
+
+        function disableDarkMode() {
+            body.classList.remove('dark-mode');
+            toggleButton.textContent = '🌙';
+            localStorage.setItem('dark-mode', 'disabled');
+        }
+
+        function applyThemePreference() {
+            const saved = localStorage.getItem('dark-mode');
+            if(saved === 'enabled'){
+                enableDarkMode();
+            } else if(saved === 'disabled'){
+                disableDarkMode();
+            } else {
+                if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+                    enableDarkMode();
+                } else {
+                    disableDarkMode();
+                }
+            }
+        }
+
+        applyThemePreference();
+
+        toggleButton.addEventListener('click', () => {
+            if(body.classList.contains('dark-mode')){
+                disableDarkMode();
+            } else {
+                enableDarkMode();
+            }
+        });
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            const saved = localStorage.getItem('dark-mode');
+            if(saved !== 'enabled' && saved !== 'disabled'){
+                if(e.matches){
+                    enableDarkMode();
+                } else {
+                    disableDarkMode();
+                }
+            }
+        });
+
+        // Scroll Fade-in Animation
+        const faders = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, observer){
+            entries.forEach(entry => {
+                if(!entry.isIntersecting) return;
+                entry.target.classList.add('show');
+                observer.unobserve(entry.target);
+            });
+        }, appearOptions);
+
+        faders.forEach(fader => {
+            appearOnScroll.observe(fader);
+        });
+
+        // Example alert on submit
+        document.querySelector('.contact-form').addEventListener('submit', function(e){
+            e.preventDefault();
+            alert('Thank you! Your message has been sent.');
+            this.reset();
+        });
+
+        // Animate skill bars on scroll
+        const skills = document.querySelectorAll('.skill-fill');
+
+        const skillObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    const el = entry.target;
+                    el.style.width = el.getAttribute('data-width');
+                    skillObserver.unobserve(el);
+                }
+            });
+        }, {threshold: 0.5});
+
+        skills.forEach(skill => skillObserver.observe(skill));
+
+    </script>
+</body>
+</html>
